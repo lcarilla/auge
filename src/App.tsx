@@ -1,5 +1,6 @@
 import { Environment, OrbitControls, PerspectiveCamera } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { useMemo, useState } from 'react'
 
 import './App.css'
@@ -16,12 +17,46 @@ import {
   type SimulationSettings,
 } from './simulation'
 
+const minSidebarWidth = 340
+const maxSidebarWidth = 760
+
+function clampSidebarWidth(width: number) {
+  return Math.min(Math.max(width, minSidebarWidth), maxSidebarWidth)
+}
+
 function App() {
   const [settings, setSettings] = useState<SimulationSettings>(defaultSettings)
+  const [sidebarWidth, setSidebarWidth] = useState(430)
+  const [isResizingSidebar, setIsResizingSidebar] = useState(false)
   const geometry = useMemo(() => deriveSimulationGeometry(settings), [settings])
 
+  const handleSidebarResizeStart = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+
+    const startX = event.clientX
+    const startWidth = sidebarWidth
+    setIsResizingSidebar(true)
+
+    const handlePointerMove = (moveEvent: PointerEvent) => {
+      const dragDelta = startX - moveEvent.clientX
+      setSidebarWidth(clampSidebarWidth(startWidth + dragDelta))
+    }
+
+    const handlePointerUp = () => {
+      setIsResizingSidebar(false)
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerUp)
+    }
+
+    window.addEventListener('pointermove', handlePointerMove)
+    window.addEventListener('pointerup', handlePointerUp)
+  }
+
   return (
-    <main className="app-shell">
+    <main
+      className={`app-shell${isResizingSidebar ? ' is-resizing-sidebar' : ''}`}
+      style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties}
+    >
       <section className="simulation-panel" aria-label="3D shadow eye simulation">
         <Canvas dpr={[1, 2]} shadows>
           <SimulationScene geometry={geometry} settings={settings} />
@@ -38,6 +73,13 @@ function App() {
         <MicroscopeView geometry={geometry} settings={settings} />
       </section>
 
+      <button
+        aria-label="Resize estimation panel"
+        className="sidebar-resize-handle"
+        onPointerDown={handleSidebarResizeStart}
+        title="Drag to resize estimation panel"
+        type="button"
+      />
       <CalibrationPanel geometry={geometry} setSettings={setSettings} settings={settings} />
     </main>
   )

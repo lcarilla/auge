@@ -12,6 +12,7 @@ type CalibrationPanelProps = {
 }
 
 type SliderProps = {
+  description?: string
   label: string
   max: number
   min: number
@@ -21,7 +22,16 @@ type SliderProps = {
   value: number
 }
 
-function Slider({ label, max, min, onChange, step = 0.1, unit = '', value }: SliderProps) {
+function Slider({
+  description,
+  label,
+  max,
+  min,
+  onChange,
+  step = 0.1,
+  unit = '',
+  value,
+}: SliderProps) {
   return (
     <label className="control-row">
       <span>
@@ -39,6 +49,7 @@ function Slider({ label, max, min, onChange, step = 0.1, unit = '', value }: Sli
         type="range"
         value={value}
       />
+      {description ? <small>{description}</small> : null}
     </label>
   )
 }
@@ -99,6 +110,7 @@ export function CalibrationPanel({
       <section className="panel-card">
         <h2>Forceps pose</h2>
         <Slider
+          description="Moves the forceps tip left or right in the microscope plane."
           label="x"
           max={6}
           min={-6}
@@ -107,6 +119,7 @@ export function CalibrationPanel({
           value={settings.forcepsX}
         />
         <Slider
+          description="Moves the forceps deeper into or closer out of the eye."
           label="depth y"
           max={5}
           min={-7}
@@ -115,6 +128,7 @@ export function CalibrationPanel({
           value={settings.forcepsY}
         />
         <Slider
+          description="Moves the forceps tip forward or backward in the microscope plane."
           label="z"
           max={6}
           min={-6}
@@ -123,6 +137,7 @@ export function CalibrationPanel({
           value={settings.forcepsZ}
         />
         <Slider
+          description="Controls the distance between the two forceps tips."
           label="opening"
           max={5}
           min={0.3}
@@ -131,6 +146,7 @@ export function CalibrationPanel({
           value={settings.openingMm}
         />
         <Slider
+          description="Rotates the forceps around the vertical view axis."
           label="yaw"
           max={80}
           min={-80}
@@ -140,6 +156,7 @@ export function CalibrationPanel({
           value={settings.forcepsYawDeg}
         />
         <Slider
+          description="Tilts the forceps shaft relative to the retina."
           label="pitch"
           max={55}
           min={-55}
@@ -153,6 +170,7 @@ export function CalibrationPanel({
       <section className="panel-card">
         <h2>Light probe</h2>
         <Slider
+          description="Moves the light trocar around the upper eye surface."
           label="trocar azimuth"
           max={-80}
           min={-175}
@@ -162,6 +180,7 @@ export function CalibrationPanel({
           value={settings.lightAzimuthDeg}
         />
         <Slider
+          description="Changes how far the trocar sits from the microscope centerline."
           label="trocar polar"
           max={52}
           min={18}
@@ -171,6 +190,7 @@ export function CalibrationPanel({
           value={settings.lightPolarDeg}
         />
         <Slider
+          description="Slides the light tip inward along the probe shaft."
           label="insertion"
           max={15}
           min={4}
@@ -179,6 +199,7 @@ export function CalibrationPanel({
           value={settings.lightInsertionMm}
         />
         <Slider
+          description="Aims the lighted retinal center left or right."
           label="lighted center x"
           max={5}
           min={-5}
@@ -187,6 +208,7 @@ export function CalibrationPanel({
           value={settings.lightTargetX}
         />
         <Slider
+          description="Aims the lighted retinal center forward or backward."
           label="lighted center z"
           max={5}
           min={-5}

@@ -86,6 +86,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       <h3>{label}</h3>
       <p>
         <span className="substitution-label">1. Pixel scale from microscope zoom</span>
+        <span className="substitution-explanation">
+          The top view is measured in pixels, but the eyeball model is in millimeters. This scale
+          tells us how many millimeters one microscope pixel represents at the current zoom.
+        </span>
         <BlockMath math={`\\sigma = \\frac{2r / m}{N}`} />
         <BlockMath
           math={`= \\frac{2(${latexNumber(12)}) / ${latexNumber(
@@ -95,6 +99,11 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">2. Convert 2D tip pixels to millimeters</span>
+        <span className="substitution-explanation">
+          The microscope camera looks down onto the eye, so the image coordinates give the tip's
+          horizontal <InlineMath math="x" /> and <InlineMath math="z" /> position, but not its
+          depth.
+        </span>
         <BlockMath
           math={`T^{px} = (${estimate.observedPx.x.toFixed(1)}, ${estimate.observedPx.y.toFixed(
             1,
@@ -115,6 +124,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">3. Convert 2D shadow pixels to retinal x/z</span>
+        <span className="substitution-explanation">
+          The shadow is visible in the same microscope image. Its pixel location gives the
+          horizontal location where the shadow hits the retina.
+        </span>
         <BlockMath
           math={`S^{px} = (${estimate.observedShadowPx.x.toFixed(
             1,
@@ -137,6 +150,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">4. Put the shadow on the retinal sphere</span>
+        <span className="substitution-explanation">
+          Unlike the floating tip, the shadow lies on the retinal surface. Once its{' '}
+          <InlineMath math="x/z" /> position is known, the spherical eye model determines its depth.
+        </span>
         <BlockMath math={`S_y = -\\sqrt{r^2 - S_x^2 - S_z^2}`} />
         <BlockMath
           math={`= -\\sqrt{${latexNumber(12)}^2 - (${latexNumber(
@@ -154,10 +171,19 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">5. Known calibrated light tip</span>
+        <span className="substitution-explanation">
+          The light tip is treated as calibrated from the light probe pose. It is the origin of the
+          ray that passes through the forceps tip and continues to the shadow.
+        </span>
         <BlockMath math={`L = ${latexVector(estimate.lightTipMm)}\\,\\mathrm{mm}`} />
       </p>
       <p>
         <span className="substitution-label">6. Light and shadow define the ray</span>
+        <span className="substitution-explanation">
+          Light travels from the light tip through the forceps tip to the shadow. Therefore the
+          hidden 3D tip must lie somewhere on the line from <InlineMath math="L" /> to{' '}
+          <InlineMath math="S" />.
+        </span>
         <BlockMath
           math={`S - L = ${latexVector(estimate.shadowReconstructedMm)} - ${latexVector(
             estimate.lightTipMm,
@@ -171,6 +197,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">7. Tip offset in the microscope plane</span>
+        <span className="substitution-explanation">
+          The 2D image tells us how far the visible tip projection is from the light tip projection.
+          This is the constraint used to choose the correct point along the 3D ray.
+        </span>
         <BlockMath
           math={`T_{xz} - L_{xz} = ${latexPair(estimate.projectedTipMm)} - ${latexPair(
             estimate.lightProjectionMm,
@@ -179,6 +209,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">8. Solve ray parameter</span>
+        <span className="substitution-explanation">
+          The ray parameter <InlineMath math="t" /> says how far to travel from the light tip toward
+          the shadow. We solve it only in the microscope plane, then reuse the same value in 3D.
+        </span>
         <BlockMath
           math={`t = \\frac{(${latexNumber(estimate.projectedTipOffsetMm.x)})(${latexNumber(
             estimate.projectedRayMm.x,
@@ -193,6 +227,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">9. Recover 3D point</span>
+        <span className="substitution-explanation">
+          Now the missing depth is recovered by evaluating the full 3D ray at the solved parameter.
+          This produces the estimated floating forceps tip position.
+        </span>
         <BlockMath
           math={`P = L + t(S-L) = ${latexVector(estimate.lightTipMm)} + ${formatNumber(
             estimate.rayParameter,
@@ -203,6 +241,10 @@ function CalculationSubstitution({ estimate, label }: { estimate: TipEstimate; l
       </p>
       <p>
         <span className="substitution-label">10. Compare with simulator ground truth</span>
+        <span className="substitution-explanation">
+          Because this is a simulation, we know the true forceps tip position. The error shows how
+          close the shadow-based reconstruction is to that known value.
+        </span>
         <BlockMath
           math={`e = \\|P - P_{true}\\| = \\|${latexVector(
             estimate.estimatedTip,
