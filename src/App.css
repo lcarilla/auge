@@ -270,6 +270,128 @@ input[type='range'] {
   font-weight: 800;
 }
 
+.pose-estimation-card code {
+  padding: 1px 5px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 6px;
+  color: #cffafe;
+  background: rgba(8, 47, 73, 0.45);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.pose-estimation-card .katex {
+  color: #cffafe;
+  font-size: 0.82rem;
+}
+
+.pose-estimation-card .katex .katex-mathml {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+.pose-estimation-card .katex annotation {
+  display: none;
+}
+
+.pose-estimation-card .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 10px;
+  margin: 0;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 10px;
+  background: rgba(8, 47, 73, 0.45);
+}
+
+.pose-estimation-card .katex-display > .katex {
+  display: inline-block;
+  min-width: max-content;
+  text-align: left;
+}
+
+.formula-note {
+  margin: 0 0 14px;
+  color: #a8b3c7;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.estimation-steps {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  margin: 0 0 14px;
+  list-style: none;
+}
+
+.estimation-steps li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 9px;
+  align-items: start;
+}
+
+.estimation-steps .step-index {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 999px;
+  color: #082f49;
+  background: #67e8f9;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.estimation-steps p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.substitution-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.substitution-card {
+  padding: 12px;
+  border: 1px solid rgba(103, 232, 249, 0.13);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.58);
+}
+
+.substitution-card h3 {
+  margin: 0 0 10px;
+  color: #bae6fd;
+  font-size: 0.78rem;
+}
+
+.substitution-card p {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+}
+
+.substitution-card p:first-of-type {
+  margin-top: 0;
+}
+
+.substitution-card .substitution-label {
+  color: #94a3b8;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .toggle-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

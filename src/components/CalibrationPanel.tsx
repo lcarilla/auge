@@ -3,6 +3,7 @@ import type { Vector3 } from 'three'
 
 import { formatMm } from '../math/geometry'
 import type { SimulationGeometry, SimulationSettings } from '../simulation'
+import { PoseEstimationPanel } from './PoseEstimationPanel'
 
 type CalibrationPanelProps = {
   geometry: SimulationGeometry
@@ -233,6 +234,8 @@ export function CalibrationPanel({
           value={settings.magnification}
         />
       </section>
+
+      <PoseEstimationPanel geometry={geometry} settings={settings} />
 
       <section className="panel-card">
         <h2>Visible layers</h2>
