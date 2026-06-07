@@ -10,20 +10,14 @@ type ForcepsProps = {
 }
 
 export function Forceps({ pose, showLabels, trocar }: ForcepsProps) {
-  const handleEnd = pose.center.clone().sub(pose.axis.clone().multiplyScalar(7))
-  const jawHinge = pose.center.clone().sub(pose.axis.clone().multiplyScalar(2.2))
-  const leftHinge = jawHinge
-    .clone()
-    .add(pose.jawDirection.clone().multiplyScalar(-pose.openingMm * 0.32))
-  const rightHinge = jawHinge
-    .clone()
-    .add(pose.jawDirection.clone().multiplyScalar(pose.openingMm * 0.32))
+  const shaftDirection = pose.center.clone().sub(trocar).normalize()
+  const jawHinge = pose.center.clone().sub(shaftDirection.clone().multiplyScalar(2.2))
 
   return (
     <group>
-      <Line color="#94a3b8" lineWidth={3} points={[trocar, handleEnd, jawHinge]} />
-      <Line color="#dbeafe" lineWidth={5} points={[leftHinge, pose.leftTip]} />
-      <Line color="#dbeafe" lineWidth={5} points={[rightHinge, pose.rightTip]} />
+      <Line color="#94a3b8" lineWidth={3} points={[trocar, jawHinge]} />
+      <Line color="#dbeafe" lineWidth={5} points={[jawHinge, pose.leftTip]} />
+      <Line color="#dbeafe" lineWidth={5} points={[jawHinge, pose.rightTip]} />
       <Line color="#38bdf8" lineWidth={2} points={[pose.leftTip, pose.rightTip]} />
 
       <mesh position={trocar}>
@@ -33,6 +27,10 @@ export function Forceps({ pose, showLabels, trocar }: ForcepsProps) {
       <mesh position={pose.center}>
         <sphereGeometry args={[0.28, 24, 16]} />
         <meshStandardMaterial color="#38bdf8" emissive="#064e63" />
+      </mesh>
+      <mesh position={jawHinge}>
+        <sphereGeometry args={[0.22, 24, 16]} />
+        <meshStandardMaterial color="#bfdbfe" emissive="#1e3a8a" />
       </mesh>
       <mesh position={pose.leftTip}>
         <sphereGeometry args={[0.28, 24, 16]} />
